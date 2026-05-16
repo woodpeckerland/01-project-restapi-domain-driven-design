@@ -1,0 +1,131 @@
+components:
+  schemas:
+    Image:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        uuid:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        name:
+          type: string
+          example: "Tensile Image 001"
+        imgUrl:
+          type: string
+          format: uri
+          example: "http://localhost:3000/data/images/001.png"
+        pairNumber:
+          type: integer
+          example: 1
+          minimum: 1
+          maximum: 2
+        partDesignation:
+          type: string
+          enum:
+            - A
+            - B
+          example: A
+        sampleId:
+          type: integer
+          example: 10
+        createdAt:
+          type: string
+          format: date-time
+          example: "2025-10-17T12:00:00Z"
+      required:
+        - id
+        - uuid
+        - name
+        - imgUrl
+        - pairNumber
+        - partDesignation
+        - sampleId
+        - createdAt
+
+    ImageCreateRequest:
+      type: object
+      required:
+        - name
+        - imgUrl
+        - pairNumber
+        - partDesignation
+        - sampleId
+      properties:
+        name:
+          type: string
+          example: "Tensile Image 001"
+        imgUrl:
+          type: string
+          format: uri
+          example: "http://localhost:3000/data/images/001.png"
+        pairNumber:
+          type: integer
+          minimum: 1
+          maximum: 2
+          example: 1
+        partDesignation:
+          type: string
+          enum:
+            - A
+            - B
+          example: A
+        sampleId:
+          type: integer
+          example: 10
+
+    ImageUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Tensile Image 001"
+        imgUrl:
+          type: string
+          format: uri
+          example: "http://localhost:3000/data/images/001.png"
+        pairNumber:
+          type: integer
+          minimum: 1
+          maximum: 2
+          example: 1
+        partDesignation:
+          type: string
+          enum:
+            - A
+            - B
+          example: A
+        sampleId:
+          type: integer
+          example: 10
+
+    ImageHistoryEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        aggregateId:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        type:
+          type: string
+          example: "ImageUpdated"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-10-17T14:25:00Z"
+        payload:
+          type: object
+          additionalProperties: true
+        metadata:
+          type: object
+          additionalProperties: true
+      required:
+        - id
+        - aggregateId
+        - type
+        - timestamp
+        - payload

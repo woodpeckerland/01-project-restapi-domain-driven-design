@@ -1,0 +1,109 @@
+paths:
+  /glues:
+    post:
+      summary: Create a new Glue
+      tags: [Glues]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GlueCreateRequest"
+      responses:
+        "201":
+          description: Glue created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Glue"
+
+    get:
+      summary: List all Glues
+      tags: [Glues]
+      responses:
+        "200":
+          description: List of Glues
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Glue"
+
+  /glues/{id}:
+    get:
+      summary: Get Glue by ID
+      tags: [Glues]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Glue details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Glue"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Glue by ID
+      tags: [Glues]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GlueUpdateRequest"
+      responses:
+        "200":
+          description: Glue updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Glue"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Glue by ID
+      tags: [Glues]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Glue deleted
+
+  /glues/{id}/history:
+    get:
+      summary: Get history of Glue by ID
+      tags: [Glues]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Glue history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GlueHistoryEntry"

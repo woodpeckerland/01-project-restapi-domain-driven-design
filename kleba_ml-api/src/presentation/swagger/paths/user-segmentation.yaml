@@ -1,0 +1,109 @@
+paths:
+  /user-segmentations:
+    post:
+      summary: Create a new UserSegmentation
+      tags: [UserSegmentations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSegmentationCreateRequest"
+      responses:
+        "201":
+          description: UserSegmentation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSegmentation"
+
+    get:
+      summary: List all UserSegmentations
+      tags: [UserSegmentations]
+      responses:
+        "200":
+          description: List of UserSegmentations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserSegmentation"
+
+  /user-segmentations/{id}:
+    get:
+      summary: Get UserSegmentation by ID
+      tags: [UserSegmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: UserSegmentation details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSegmentation"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update UserSegmentation by ID
+      tags: [UserSegmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSegmentationUpdateRequest"
+      responses:
+        "200":
+          description: UserSegmentation updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSegmentation"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete UserSegmentation by ID
+      tags: [UserSegmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: UserSegmentation deleted
+
+  /user-segmentations/{id}/history:
+    get:
+      summary: Get history of UserSegmentation by ID
+      tags: [UserSegmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of UserSegmentation history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserSegmentationHistoryEntry"

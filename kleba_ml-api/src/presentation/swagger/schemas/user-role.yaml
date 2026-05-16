@@ -1,0 +1,81 @@
+components:
+  schemas:
+    UserRole:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        uuid:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        userId:
+          type: integer
+          example: 3
+        roleId:
+          type: integer
+          example: 7
+        createdAt:
+          type: string
+          format: date-time
+          example: "2025-10-17T12:00:00Z"
+      required:
+        - id
+        - uuid
+        - userId
+        - roleId
+        - createdAt
+
+    UserRoleCreateRequest:
+      type: object
+      properties:
+        userId:
+          type: integer
+          example: 3
+        roleId:
+          type: integer
+          example: 7
+      required:
+        - userId
+        - roleId
+
+    UserRoleUpdateRequest:
+      type: object
+      properties:
+        userId:
+          type: integer
+          example: 4
+        roleId:
+          type: integer
+          example: 9
+
+    UserRoleHistoryEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        aggregateId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        type:
+          type: string
+          example: "UserRoleUpdated"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-10-17T14:25:00Z"
+        payload:
+          type: object
+          additionalProperties: true
+        metadata:
+          type: object
+          additionalProperties: true
+      required:
+        - id
+        - aggregateId
+        - type
+        - timestamp
+        - payload

@@ -1,0 +1,109 @@
+paths:
+  /classifications:
+    post:
+      summary: Create a new Classification
+      tags: [Classifications]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassificationCreateRequest"
+      responses:
+        "201":
+          description: Classification created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Classification"
+
+    get:
+      summary: List all Classifications
+      tags: [Classifications]
+      responses:
+        "200":
+          description: List of Classifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Classification"
+
+  /classifications/{id}:
+    get:
+      summary: Get Classification by ID
+      tags: [Classifications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Classification details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Classification"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Classification by ID
+      tags: [Classifications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassificationUpdateRequest"
+      responses:
+        "200":
+          description: Classification updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Classification"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Classification by ID
+      tags: [Classifications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Classification deleted
+
+  /classifications/{id}/history:
+    get:
+      summary: Get history of Classification by ID
+      tags: [Classifications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Classification history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassificationHistoryEntry"

@@ -1,0 +1,109 @@
+paths:
+  /user-samples:
+    post:
+      summary: Create a new UserSample
+      tags: [UserSamples]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSampleCreateRequest"
+      responses:
+        "201":
+          description: UserSample created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSample"
+
+    get:
+      summary: List all UserSamples
+      tags: [UserSamples]
+      responses:
+        "200":
+          description: List of UserSamples
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserSample"
+
+  /user-samples/{id}:
+    get:
+      summary: Get UserSample by ID
+      tags: [UserSamples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: UserSample details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSample"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update UserSample by ID
+      tags: [UserSamples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSampleUpdateRequest"
+      responses:
+        "200":
+          description: UserSample updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSample"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete UserSample by ID
+      tags: [UserSamples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: UserSample deleted
+
+  /user-samples/{id}/history:
+    get:
+      summary: Get history of UserSample by ID
+      tags: [UserSamples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of UserSample history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserSampleHistoryEntry"

@@ -1,0 +1,109 @@
+paths:
+  /regions-of-interest:
+    post:
+      summary: Create a new RegionOfInterest
+      tags: [RegionsOfInterest]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegionOfInterestCreateRequest"
+      responses:
+        "201":
+          description: RegionOfInterest created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegionOfInterest"
+
+    get:
+      summary: List all RegionsOfInterest
+      tags: [RegionsOfInterest]
+      responses:
+        "200":
+          description: List of RegionsOfInterest
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RegionOfInterest"
+
+  /regions-of-interest/{id}:
+    get:
+      summary: Get RegionOfInterest by ID
+      tags: [RegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: RegionOfInterest details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegionOfInterest"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update RegionOfInterest by ID
+      tags: [RegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegionOfInterestUpdateRequest"
+      responses:
+        "200":
+          description: RegionOfInterest updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegionOfInterest"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete RegionOfInterest by ID
+      tags: [RegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: RegionOfInterest deleted
+
+  /regions-of-interest/{id}/history:
+    get:
+      summary: Get history of RegionOfInterest by ID
+      tags: [RegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of RegionOfInterest history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RegionOfInterestHistoryEntry"

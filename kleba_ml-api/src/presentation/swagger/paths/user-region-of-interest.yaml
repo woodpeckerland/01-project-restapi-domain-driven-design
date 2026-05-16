@@ -1,0 +1,109 @@
+paths:
+  /user-regions-of-interest:
+    post:
+      summary: Create a new UserRegionOfInterest
+      tags: [UserRegionsOfInterest]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRegionOfInterestCreateRequest"
+      responses:
+        "201":
+          description: UserRegionOfInterest created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRegionOfInterest"
+
+    get:
+      summary: List all UserRegionsOfInterest
+      tags: [UserRegionsOfInterest]
+      responses:
+        "200":
+          description: List of UserRegionsOfInterest
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserRegionOfInterest"
+
+  /user-regions-of-interest/{id}:
+    get:
+      summary: Get UserRegionOfInterest by ID
+      tags: [UserRegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: UserRegionOfInterest details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRegionOfInterest"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update UserRegionOfInterest by ID
+      tags: [UserRegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRegionOfInterestUpdateRequest"
+      responses:
+        "200":
+          description: UserRegionOfInterest updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRegionOfInterest"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete UserRegionOfInterest by ID
+      tags: [UserRegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: UserRegionOfInterest deleted
+
+  /user-regions-of-interest/{id}/history:
+    get:
+      summary: Get history of UserRegionOfInterest by ID
+      tags: [UserRegionsOfInterest]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of UserRegionOfInterest history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserRegionOfInterestHistoryEntry"

@@ -1,0 +1,109 @@
+paths:
+  /segmentations:
+    post:
+      summary: Create a new Segmentation
+      tags: [Segmentations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SegmentationCreateRequest"
+      responses:
+        "201":
+          description: Segmentation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Segmentation"
+
+    get:
+      summary: List all Segmentations
+      tags: [Segmentations]
+      responses:
+        "200":
+          description: List of Segmentations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Segmentation"
+
+  /segmentations/{id}:
+    get:
+      summary: Get Segmentation by ID
+      tags: [Segmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Segmentation details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Segmentation"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Segmentation by ID
+      tags: [Segmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SegmentationUpdateRequest"
+      responses:
+        "200":
+          description: Segmentation updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Segmentation"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Segmentation by ID
+      tags: [Segmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Segmentation deleted
+
+  /segmentations/{id}/history:
+    get:
+      summary: Get history of Segmentation by ID
+      tags: [Segmentations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Segmentation history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SegmentationHistoryEntry"

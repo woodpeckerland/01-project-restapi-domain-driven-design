@@ -1,0 +1,109 @@
+paths:
+  /user-notes:
+    post:
+      summary: Create a new UserNote
+      tags: [UserNotes]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserNoteCreateRequest"
+      responses:
+        "201":
+          description: UserNote created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserNote"
+
+    get:
+      summary: List all UserNotes
+      tags: [UserNotes]
+      responses:
+        "200":
+          description: List of UserNotes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserNote"
+
+  /user-notes/{id}:
+    get:
+      summary: Get UserNote by ID
+      tags: [UserNotes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: UserNote details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserNote"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update UserNote by ID
+      tags: [UserNotes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserNoteUpdateRequest"
+      responses:
+        "200":
+          description: UserNote updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserNote"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete UserNote by ID
+      tags: [UserNotes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: UserNote deleted
+
+  /user-notes/{id}/history:
+    get:
+      summary: Get history of UserNote by ID
+      tags: [UserNotes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of UserNote history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserNoteHistoryEntry"

@@ -1,0 +1,109 @@
+paths:
+  /fractures:
+    post:
+      summary: Create a new Fracture
+      tags: [Fractures]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FractureCreateRequest"
+      responses:
+        "201":
+          description: Fracture created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Fracture"
+
+    get:
+      summary: List all Fractures
+      tags: [Fractures]
+      responses:
+        "200":
+          description: List of Fractures
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Fracture"
+
+  /fractures/{id}:
+    get:
+      summary: Get Fracture by ID
+      tags: [Fractures]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Fracture details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Fracture"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Fracture by ID
+      tags: [Fractures]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FractureUpdateRequest"
+      responses:
+        "200":
+          description: Fracture updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Fracture"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Fracture by ID
+      tags: [Fractures]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Fracture deleted
+
+  /fractures/{id}/history:
+    get:
+      summary: Get history of Fracture by ID
+      tags: [Fractures]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Fracture history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FractureHistoryEntry"

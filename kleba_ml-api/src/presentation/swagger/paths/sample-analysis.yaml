@@ -1,0 +1,109 @@
+paths:
+  /sample-analyses:
+    post:
+      summary: Create a new SampleAnalysis
+      tags: [SampleAnalyses]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SampleAnalysisCreateRequest"
+      responses:
+        "201":
+          description: SampleAnalysis created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SampleAnalysis"
+
+    get:
+      summary: List all SampleAnalyses
+      tags: [SampleAnalyses]
+      responses:
+        "200":
+          description: List of SampleAnalyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SampleAnalysis"
+
+  /sample-analyses/{id}:
+    get:
+      summary: Get SampleAnalysis by ID
+      tags: [SampleAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SampleAnalysis details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SampleAnalysis"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update SampleAnalysis by ID
+      tags: [SampleAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SampleAnalysisUpdateRequest"
+      responses:
+        "200":
+          description: SampleAnalysis updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SampleAnalysis"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete SampleAnalysis by ID
+      tags: [SampleAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: SampleAnalysis deleted
+
+  /sample-analyses/{id}/history:
+    get:
+      summary: Get history of SampleAnalysis by ID
+      tags: [SampleAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of SampleAnalysis history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SampleAnalysisHistoryEntry"

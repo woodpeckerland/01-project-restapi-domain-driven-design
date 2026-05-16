@@ -1,0 +1,109 @@
+paths:
+  /samples:
+    post:
+      summary: Create a new Sample
+      tags: [Samples]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SampleCreateRequest"
+      responses:
+        "201":
+          description: Sample created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sample"
+
+    get:
+      summary: List all Samples
+      tags: [Samples]
+      responses:
+        "200":
+          description: List of Samples
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sample"
+
+  /samples/{id}:
+    get:
+      summary: Get Sample by ID
+      tags: [Samples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sample details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sample"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Sample by ID
+      tags: [Samples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SampleUpdateRequest"
+      responses:
+        "200":
+          description: Sample updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sample"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Sample by ID
+      tags: [Samples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Sample deleted
+
+  /samples/{id}/history:
+    get:
+      summary: Get history of Sample by ID
+      tags: [Samples]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Sample history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SampleHistoryEntry"

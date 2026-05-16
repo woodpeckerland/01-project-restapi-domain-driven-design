@@ -1,0 +1,109 @@
+paths:
+  /user-analyses:
+    post:
+      summary: Create a new UserAnalysis
+      tags: [UserAnalyses]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserAnalysisCreateRequest"
+      responses:
+        "201":
+          description: UserAnalysis created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserAnalysis"
+
+    get:
+      summary: List all UserAnalyses
+      tags: [UserAnalyses]
+      responses:
+        "200":
+          description: List of UserAnalyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserAnalysis"
+
+  /user-analyses/{id}:
+    get:
+      summary: Get UserAnalysis by ID
+      tags: [UserAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: UserAnalysis details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserAnalysis"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update UserAnalysis by ID
+      tags: [UserAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserAnalysisUpdateRequest"
+      responses:
+        "200":
+          description: UserAnalysis updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserAnalysis"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete UserAnalysis by ID
+      tags: [UserAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: UserAnalysis deleted
+
+  /user-analyses/{id}/history:
+    get:
+      summary: Get history of UserAnalysis by ID
+      tags: [UserAnalyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of UserAnalysis history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserAnalysisHistoryEntry"

@@ -1,0 +1,109 @@
+paths:
+  /user-projects:
+    post:
+      summary: Create a new UserProject
+      tags: [UserProjects]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserProjectCreateRequest"
+      responses:
+        "201":
+          description: UserProject created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProject"
+
+    get:
+      summary: List all UserProjects
+      tags: [UserProjects]
+      responses:
+        "200":
+          description: List of UserProjects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserProject"
+
+  /user-projects/{id}:
+    get:
+      summary: Get UserProject by ID
+      tags: [UserProjects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: UserProject details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProject"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update UserProject by ID
+      tags: [UserProjects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserProjectUpdateRequest"
+      responses:
+        "200":
+          description: UserProject updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProject"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete UserProject by ID
+      tags: [UserProjects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: UserProject deleted
+
+  /user-projects/{id}/history:
+    get:
+      summary: Get history of UserProject by ID
+      tags: [UserProjects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of UserProject history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserProjectHistoryEntry"

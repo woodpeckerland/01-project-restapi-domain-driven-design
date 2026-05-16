@@ -1,0 +1,109 @@
+paths:
+  /analyses:
+    post:
+      summary: Create a new Analysis
+      tags: [Analyses]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalysisCreateRequest"
+      responses:
+        "201":
+          description: Analysis created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+
+    get:
+      summary: List all Analyses
+      tags: [Analyses]
+      responses:
+        "200":
+          description: List of Analyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Analysis"
+
+  /analyses/{id}:
+    get:
+      summary: Get Analysis by ID
+      tags: [Analyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Analysis details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Analysis by ID
+      tags: [Analyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalysisUpdateRequest"
+      responses:
+        "200":
+          description: Analysis updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Analysis by ID
+      tags: [Analyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Analysis deleted
+
+  /analyses/{id}/history:
+    get:
+      summary: Get history of Analysis by ID
+      tags: [Analyses]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Analysis history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AnalysisHistoryEntry"

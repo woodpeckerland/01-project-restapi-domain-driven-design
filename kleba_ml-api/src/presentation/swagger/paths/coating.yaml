@@ -1,0 +1,109 @@
+paths:
+  /coatings:
+    post:
+      summary: Create a new Coating
+      tags: [Coatings]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CoatingCreateRequest"
+      responses:
+        "201":
+          description: Coating created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Coating"
+
+    get:
+      summary: List all Coatings
+      tags: [Coatings]
+      responses:
+        "200":
+          description: List of Coatings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Coating"
+
+  /coatings/{id}:
+    get:
+      summary: Get Coating by ID
+      tags: [Coatings]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Coating details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Coating"
+        "404":
+          description: Not found
+
+    put:
+      summary: Update Coating by ID
+      tags: [Coatings]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CoatingUpdateRequest"
+      responses:
+        "200":
+          description: Coating updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Coating"
+        "404":
+          description: Not found
+
+    delete:
+      summary: Delete Coating by ID
+      tags: [Coatings]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Coating deleted
+
+  /coatings/{id}/history:
+    get:
+      summary: Get history of Coating by ID
+      tags: [Coatings]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Coating history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CoatingHistoryEntry"
